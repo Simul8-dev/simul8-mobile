@@ -34,12 +34,11 @@ pub async fn twilio_messages(
     axum::extract::Path(account_sid): axum::extract::Path<String>,
     form: axum::extract::Form<std::collections::HashMap<String, String>>,
 ) -> Result<Json<Value>, (StatusCode, String)> {
-    if let Some(env_id) = state.env_id {
-        if let Err((status, msg)) =
-            simul8::runtime::gate_protocol(&state.runtime, env_id, "sms-aggregator").await
-        {
-            return Err((status, msg));
-        }
+    if let Err((status, msg)) =
+        simul8::runtime::gate_protocol(&state.runtime, state.env_id, &headers, "sms-aggregator")
+            .await
+    {
+        return Err((status, msg));
     }
 
     // Twilio answers 401 for missing Basic auth; a simulator does the same so
@@ -87,14 +86,14 @@ pub async fn twilio_messages(
 /// `PhoneNumber`, `Message`), signed with SigV4. Answers the SNS XML result.
 pub async fn sns_publish(
     State(state): State<AppState>,
+    headers: HeaderMap,
     form: axum::extract::Form<std::collections::HashMap<String, String>>,
 ) -> Result<axum::response::Response, (StatusCode, String)> {
-    if let Some(env_id) = state.env_id {
-        if let Err((status, msg)) =
-            simul8::runtime::gate_protocol(&state.runtime, env_id, "sms-aggregator").await
-        {
-            return Err((status, msg));
-        }
+    if let Err((status, msg)) =
+        simul8::runtime::gate_protocol(&state.runtime, state.env_id, &headers, "sms-aggregator")
+            .await
+    {
+        return Err((status, msg));
     }
 
     if form.get("Action").map(String::as_str) != Some("Publish") {
@@ -138,14 +137,14 @@ pub async fn sns_publish(
 /// Answers `{ "status": "success", "sms": <id> }` or a business error.
 pub async fn voipms_rest(
     State(state): State<AppState>,
+    headers: HeaderMap,
     form: axum::extract::Form<std::collections::HashMap<String, String>>,
 ) -> Result<Json<Value>, (StatusCode, String)> {
-    if let Some(env_id) = state.env_id {
-        if let Err((status, msg)) =
-            simul8::runtime::gate_protocol(&state.runtime, env_id, "sms-aggregator").await
-        {
-            return Err((status, msg));
-        }
+    if let Err((status, msg)) =
+        simul8::runtime::gate_protocol(&state.runtime, state.env_id, &headers, "sms-aggregator")
+            .await
+    {
+        return Err((status, msg));
     }
 
     if form.get("api_username").is_none() || form.get("api_password").is_none() {

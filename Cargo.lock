@@ -4716,7 +4716,7 @@ dependencies = [
 [[package]]
 name = "simul8"
 version = "1.0.0"
-source = "git+https://github.com/Simul8-dev/simul8-sdk?tag=simul8-v1.0.4#4da091b56bc550e39aa73af152c5acaa90fd2f8f"
+source = "git+https://github.com/Simul8-dev/simul8-sdk?tag=simul8-v1.0.5#b0f932342ee9192ee893c04fc3cc6dd10c813d3e"
 dependencies = [
  "simul8-admin-ui",
  "simul8-contracts",
@@ -4727,7 +4727,7 @@ dependencies = [
 [[package]]
 name = "simul8-admin-ui"
 version = "1.0.0"
-source = "git+https://github.com/Simul8-dev/simul8-sdk?tag=simul8-v1.0.4#4da091b56bc550e39aa73af152c5acaa90fd2f8f"
+source = "git+https://github.com/Simul8-dev/simul8-sdk?tag=simul8-v1.0.5#b0f932342ee9192ee893c04fc3cc6dd10c813d3e"
 dependencies = [
  "serde",
  "serde_json",
@@ -4736,7 +4736,7 @@ dependencies = [
 [[package]]
 name = "simul8-contracts"
 version = "1.0.0"
-source = "git+https://github.com/Simul8-dev/simul8-sdk?tag=simul8-v1.0.4#4da091b56bc550e39aa73af152c5acaa90fd2f8f"
+source = "git+https://github.com/Simul8-dev/simul8-sdk?tag=simul8-v1.0.5#b0f932342ee9192ee893c04fc3cc6dd10c813d3e"
 dependencies = [
  "chrono",
  "serde",
@@ -4773,7 +4773,7 @@ dependencies = [
 [[package]]
 name = "simul8-runtime"
 version = "1.0.0"
-source = "git+https://github.com/Simul8-dev/simul8-sdk?tag=simul8-v1.0.4#4da091b56bc550e39aa73af152c5acaa90fd2f8f"
+source = "git+https://github.com/Simul8-dev/simul8-sdk?tag=simul8-v1.0.5#b0f932342ee9192ee893c04fc3cc6dd10c813d3e"
 dependencies = [
  "axum",
  "chrono",
