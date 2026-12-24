@@ -1,0 +1,39 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Simul8:Mobile",
+    "description": "Simul8:Mobile - the GSM modem AT bridge, SMSC and SMS aggregator simulator",
+    "license": {
+      "name": "MIT OR Apache-2.0",
+      "identifier": "MIT OR Apache-2.0"
+    },
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/v1/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "`GET /v1/health` - liveness probe.",
+        "operationId": "health",
+        "responses": {
+          "200": {
+            "description": "Service is alive"
+          }
+        }
+      }
+    }
+  },
+  "components": {},
+  "tags": [
+    {
+      "name": "mobile",
+      "description": "GSM modem AT bridge, SMSC and SMS aggregators"
+    },
+    {
+      "name": "health",
+      "description": "Liveness"
+    }
+  ]
+}

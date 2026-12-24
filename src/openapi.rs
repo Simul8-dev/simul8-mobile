@@ -7,9 +7,10 @@
 
 use utoipa::OpenApi;
 
-/// OpenAPI spec for the mobile simulator.
+/// OpenAPI spec for the Simul8:Mobile simulator.
 #[derive(OpenApi)]
 #[openapi(
+    info(title = "Simul8:Mobile", version = "1.0.0"),
     paths(crate::handlers::health),
     tags(
         (name = "mobile", description = "GSM modem AT bridge, SMSC and SMS aggregators"),

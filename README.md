@@ -1,6 +1,6 @@
 # Simul8:Mobile
 
-**Website: [simul8.sentin8.dev](https://simul8.sentin8.dev/)** - the product pages, the per-service design of record, and the security model.
+**Website: [simul.sentin8.dev](https://simul.sentin8.dev/)** - the product pages, the per-service design of record, and the security model.
 
 The GSM modem, SMSC and SMS aggregator simulator (COMM-1..3).
 
