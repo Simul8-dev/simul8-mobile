@@ -61,7 +61,7 @@ producer `outbox` and `audit_journal` - every tenant table `ENABLE` +
 | Health | `GET /v1/health` | fleet probe | none |
 | Management | `/v1/simulators`, `/v1/scenarios`, `/v1/runs`, `/v1/reset`, `/v1/admin/*` | operator console, Dash | `simul8:mobile:simulator:{read,write}` |
 
-The AT command set answered: `ATE0`, `AT`, `ATQ`, `AT+CMEE=1`, `AT+GMGF=0`,
+The AT command set answered: `ATE0`, `AT`, `ATQ`, `AT+CMEE=1`, `AT+CMGF=0`,
 `AT+CSCS="GSM"`, `AT+CPIN?`, `AT+CPIN=<pin>`, `AT+CSQ`, `AT+CREG?`, `AT+CNUM`,
 `AT+CNMI`, `AT+CPMS`, `AT+CMGS=<len>` (`>` prompt then PDU + Ctrl-Z),
 `AT+CMGR=<index>`, `AT+CMGL=4`, `AT+CMGD=<index>`.

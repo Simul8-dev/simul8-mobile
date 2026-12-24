@@ -39,7 +39,19 @@ pub async fn build_state(core: sentin8::shell::ServiceCore) -> anyhow::Result<Ap
             simul8::contracts::SimulatorFamily::Mobile,
             SIMULATORS,
             SCHEMA,
-        )),
+        )
+            .declaring(simul8::contracts::ProviderConfigDeclaration {
+                provider_kind: "twilio".to_string(),
+                config_keys: vec!["account_sid".to_string(), "from".to_string(), "auth_token".to_string()],
+                target: "post.gateways.gateway_url".to_string(),
+                description: "An SMS gateway row pointing at the simulator Messages.json endpoint".to_string(),
+            })
+            .declaring(simul8::contracts::ProviderConfigDeclaration {
+                provider_kind: "gsm-modem".to_string(),
+                config_keys: vec!["tcp_addr".to_string(), "smsc".to_string(), "msisdn".to_string()],
+                target: "sms.modems.tcp_addr".to_string(),
+                description: "An SMS modem row whose tcp_addr is the simulator AT bridge".to_string(),
+            })),
         pool: core.pool.clone(),
         shell_config: core.config.clone(),
         workload_registry,
