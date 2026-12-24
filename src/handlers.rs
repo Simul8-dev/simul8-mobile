@@ -90,27 +90,39 @@ pub async fn health() -> Json<serde_json::Value> {
 /// return the exact bytes the real modem answers.
 pub async fn at_command(
     State(state): State<AppState>,
+    headers: axum::http::HeaderMap,
     Json(req): Json<serde_json::Value>,
-) -> Json<serde_json::Value> {
+) -> Result<Json<serde_json::Value>, (axum::http::StatusCode, String)> {
+    if let Err((status, msg)) =
+        simul8::runtime::gate_protocol(&state.runtime, state.env_id, &headers, "gsm-modem").await
+    {
+        return Err((status, msg));
+    }
     let command = req.get("command").and_then(|c| c.as_str()).unwrap_or("");
     let result = {
         let mut modem = state.modem.lock().await;
         modem.handle(command)
     };
-    Json(serde_json::json!({
+    Ok(Json(serde_json::json!({
         "response": result.response,
         "awaiting_pdu": result.awaiting_pdu,
         "urcs": result.urcs,
         "simulated": true,
-    }))
+    })))
 }
 
 /// `POST /v1/inbound/sms` - inject an inbound SMS-DELIVER into the modem's SIM
 /// store and return the `+CMTI` URC the SMS worker will see.
 pub async fn inbound_sms(
     State(state): State<AppState>,
+    headers: axum::http::HeaderMap,
     Json(req): Json<serde_json::Value>,
 ) -> Result<Json<serde_json::Value>, (StatusCode, String)> {
+    if let Err((status, msg)) =
+        simul8::runtime::gate_protocol(&state.runtime, state.env_id, &headers, "smsc").await
+    {
+        return Err((status, msg));
+    }
     let from = req
         .get("from")
         .and_then(|v| v.as_str())
@@ -150,8 +162,14 @@ pub async fn inbound_sms(
 /// message reference (the SMSC side of COMM-2).
 pub async fn delivery_status(
     State(state): State<AppState>,
+    headers: axum::http::HeaderMap,
     Json(req): Json<serde_json::Value>,
 ) -> Result<Json<serde_json::Value>, (StatusCode, String)> {
+    if let Err((status, msg)) =
+        simul8::runtime::gate_protocol(&state.runtime, state.env_id, &headers, "smsc").await
+    {
+        return Err((status, msg));
+    }
     let to = req
         .get("to")
         .and_then(|v| v.as_str())

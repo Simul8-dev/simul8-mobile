@@ -75,6 +75,8 @@ pub async fn build_state(core: sentin8::shell::ServiceCore) -> anyhow::Result<Ap
         crate::at_bridge::Modem::with_sim(smsc, msisdn, false),
     ));
 
+    simul8::runtime::boot_load_opt_in(&runtime, env_id).await;
+
     let state = AppState {
         runtime,
         modem: modem.clone(),
