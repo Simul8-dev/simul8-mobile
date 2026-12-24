@@ -1,0 +1,17 @@
+{
+  "vertical": "simul8",
+  "services": [
+    {
+      "service_type": "simul8:mobile",
+      "binary": "simul8-mobile",
+      "subdomain": "mobile",
+      "health_path": "/v1/health",
+      "exposure": "internal",
+      "start_priority": 30,
+      "telemetry_property": {
+        "slug": "mobile",
+        "name": "Simul8:Mobile Telemetry"
+      }
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+# SPDX-FileCopyrightText: Copyright Logically Magic Inc. <hello@logicallymagic.com>
+# SPDX-FileCopyrightText: Copyright Hamid Jahanzad <Hamid@Jahanzad.com>
+# SPDX-FileCopyrightText: Copyright Contributors to the Simul8:Mobile
+# SPDX-License-Identifier: Apache-2.0
+
+[package]
+name = "simul8-mobile"
+version = "1.0.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Simul8-dev/simul8-mobile"
+rust-version = "1.85"
+description = "Simul8:Mobile - the GSM modem AT bridge, SMSC and SMS aggregator simulator"
+
+[[bin]]
+name = "simul8-mobile"
+path = "src/main.rs"
+
+[lib]
+name = "simul8_mobile_server"
+path = "src/lib.rs"
+
+[dependencies]
+# THE SDK pin: the only cross-repo dependency, carrying the shared platform
+# library workspace behind the `sentin8` facade.
+sentin8 = { git = "https://github.com/Sentin8/sentin8-sdk", tag = "sdk-v1.0.13" }
+# The extension namespace facade: the shared simulator vocabulary + runtime.
+simul8 = { git = "https://github.com/Simul8-dev/simul8-sdk", tag = "simul8-v1.0.2" }
+
+axum = { version = "0.8", features = ["macros"] }
+tokio = { version = "1", features = ["full"] }
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.7", features = ["trace", "cors", "compression-gzip", "limit"] }
+hyper = { version = "1", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+sqlx = { version = "0.8", features = ["runtime-tokio", "tls-native-tls", "postgres", "uuid", "chrono", "json"] }
+dotenvy = "0.15"
+uuid = { version = "1", features = ["v4", "v7", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+thiserror = "1"
+anyhow = "1"
+utoipa = { version = "5", features = ["chrono", "uuid"] }
+
+[dev-dependencies]
+tokio-test = "0.4"
